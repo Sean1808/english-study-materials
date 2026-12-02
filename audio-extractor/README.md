@@ -1,21 +1,27 @@
-# 음성 추출기 (동영상 → MP3/WAV)
+# 음성 추출기 (동영상 → 음성 · 텍스트 편집 · 자막)
 
-휴대폰 갤러리의 동영상에서 음성만 뽑아 MP3 또는 WAV 파일로 저장하는 설치형 웹앱(PWA)입니다.
+휴대폰 갤러리의 동영상에서 음성을 뽑고, **받아 적은 텍스트를 보면서** 음성을 편집한 뒤 MP3/WAV와 자막(VTT·SRT)·텍스트(TXT)로 저장하는 설치형 웹앱(PWA)입니다.
 
-- 주소: https://sean1808.github.io/english-study-materials/audio-extractor/
-- 모든 처리는 휴대폰 브라우저 안에서 이뤄지며, 영상은 업로드되지 않습니다.
-- 한 번 열면 오프라인에서도 작동합니다.
-- 안드로이드에서 설치하면 갤러리 → 공유 → "음성추출"로 영상을 바로 보낼 수 있습니다.
+- 주소(main 반영 후): https://sean1808.github.io/english-study-materials/audio-extractor/
+- 영상·음성은 업로드되지 않습니다. 음성 인식 모델(Whisper)만 처음 한 번 Hugging Face에서 내려받아 휴대폰에 보관합니다.
+
+## 기능
+- **추출**: 여러 동영상을 한 번에 → 음성 파일 목록에 보관(앱을 닫아도 유지)
+- **텍스트 동기 편집**: 문장을 누르면 그 구간이 선택되고, 삭제·묵음·남기기를 하면 음성과 텍스트가 함께 바뀜. 재생 중인 문장 강조, 문장 오타 수정
+- **파형 편집**: 끌어서 구간 선택, 가장자리 끌기·±0.1초 미세 조정, 확대/축소, 실행 취소
+- **공백 줄이기**: 문장 사이 1초 이상 공백을 0.3초로 한 번에
+- **합치기 / 새 파일로**: 여러 파일을 하나로, 선택 구간만 별도 파일로
+- **저장**: MP3(64/128/192kbps), WAV, VTT, SRT, TXT, 텍스트 복사
 
 ## 홈 화면에 추가
-- 안드로이드(크롬/삼성 인터넷): 메뉴 → "홈 화면에 추가" 또는 "앱 설치"
+- 안드로이드(크롬/삼성 인터넷): 메뉴 → "홈 화면에 추가" 또는 "앱 설치" (설치 후 갤러리 → 공유 → "음성추출")
 - 아이폰(사파리): 공유 버튼 → "홈 화면에 추가"
 
 ## 구성
 | 파일 | 역할 |
 |---|---|
-| `index.html` | 화면과 음성 추출(Web Audio API) |
-| `encoder.js` | MP3 인코딩 워커 |
-| `lame.min.js` | LAME MP3 인코더(lamejs 1.2.1, LGPL — https://lame.sourceforge.io) |
-| `sw.js` | 오프라인 캐시, 갤러리 공유 받기 |
-| `manifest.webmanifest` | 앱 이름·아이콘·공유 대상 설정 |
+| `index.html`, `app.css`, `app.js` | 화면, 추출, 파형·텍스트 편집, 저장 |
+| `asr-worker.js` | 음성 인식(Whisper, 단어 단위 시간 → 문장 묶기) |
+| `encoder.js`, `lame.min.js` | MP3 인코딩 (lamejs 1.2.1, LGPL — https://lame.sourceforge.io) |
+| `vendor/` | transformers.js 3.8.1 + ONNX Runtime Web (Apache-2.0) |
+| `sw.js`, `manifest.webmanifest` | 오프라인 캐시, 갤러리 공유 받기, 앱 설치 정보 |
