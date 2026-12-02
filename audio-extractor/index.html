@@ -22,14 +22,14 @@
     <img src="icon-192.png" alt="" class="logo">
     <div>
       <h1>음성 추출기</h1>
-      <p>추출 · 편집 · 자막 — 모두 휴대폰 안에서</p>
+      <p>추출 · 편집 · 자막 — 모두 내 기기 안에서</p>
     </div>
   </header>
 
   <section class="card">
     <label class="pick" for="file">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/></svg>
-      갤러리에서 동영상 선택
+      <span class="only-touch">갤러리에서 동영상 선택</span><span class="only-pc">동영상 파일 선택 또는 여기로 끌어다 놓기</span>
       <small>여러 개를 한 번에 골라도 돼요 · 음성 파일도 가능</small>
     </label>
     <input id="file" type="file" accept="video/*,audio/*" multiple>
@@ -47,7 +47,7 @@
   <button class="btn primary block" id="install" hidden>📲 휴대폰 홈 화면에 앱 설치</button>
 
   <details class="card help">
-    <summary>사용 방법 · 홈 화면에 추가하기</summary>
+    <summary>사용 방법 · 단축키 · 설치하기 (PC·휴대폰)</summary>
     <h3>편집</h3>
     <ol>
       <li>파일의 <b>편집</b>을 누르면 파형과 텍스트 창이 함께 열려요.</li>
@@ -56,7 +56,15 @@
       <li>파형을 손가락으로 끌어 원하는 구간을 직접 고를 수도 있어요.</li>
       <li>문장 글자를 눌러 오타를 고칠 수 있어요. 자막(VTT/SRT)·텍스트(TXT)에 그대로 반영돼요.</li>
     </ol>
-    <h3>홈 화면에 추가</h3>
+    <h3>PC 단축키</h3>
+    <p class="keys"><kbd>Space</kbd> 재생/정지 · <kbd>←</kbd><kbd>→</kbd> 1초 이동(<kbd>Shift</kbd> 5초) · <kbd>↑</kbd><kbd>↓</kbd> 이전/다음 문장 선택 · <kbd>Delete</kbd> 삭제 · <kbd>M</kbd> 묵음 · <kbd>K</kbd> 남기기 · <kbd>Ctrl</kbd>+<kbd>Z</kbd> 실행 취소 · <kbd>Ctrl</kbd>+<kbd>S</kbd> 저장 · <kbd>+</kbd><kbd>−</kbd> 확대/축소 · <kbd>Esc</kbd> 선택 해제</p>
+    <h3>컴퓨터에 설치 (윈도우 · 맥)</h3>
+    <ol>
+      <li>크롬 또는 엣지로 이 페이지를 열고, 주소창 오른쪽의 <b>설치 아이콘(⊕ / 🖥)</b>을 누르거나 메뉴(⋮) → <b>“앱 설치”</b> (엣지: <b>앱 → 이 사이트를 앱으로 설치</b>).</li>
+      <li>바탕화면·시작 메뉴에 <b>음성추출</b> 아이콘이 생기고 별도 창으로 열려요. 인터넷 없이도 작동하고 자동으로 업데이트돼요.</li>
+      <li>설치 후 탐색기에서 동영상을 오른쪽 클릭 → <b>연결 프로그램 → 음성추출</b>로 바로 열 수 있어요.</li>
+    </ol>
+    <h3>휴대폰 홈 화면에 추가</h3>
     <ol>
       <li><b>안드로이드</b>: 브라우저 메뉴(⋮) → “홈 화면에 추가” 또는 “앱 설치”. 설치 후 갤러리 → 공유 → <b>음성추출</b>로 바로 보낼 수 있어요.</li>
       <li><b>아이폰</b>: 사파리 공유 버튼(□↑) → “홈 화면에 추가”. 저장은 “공유/저장” → “파일에 저장”.</li>
@@ -103,6 +111,7 @@
         <button class="op" data-op="crop" disabled><i>✂</i>남기기</button>
         <button class="op" data-op="copy" disabled><i>📄</i>새 파일로</button>
       </div>
+      <p class="kb-hint only-pc"><kbd>Space</kbd> 재생 · <kbd>↑↓</kbd> 문장 이동 · <kbd>Del</kbd> 삭제 · <kbd>M</kbd> 묵음 · <kbd>Ctrl+Z</kbd> 되돌리기</p>
     </div>
   </div>
 
@@ -172,6 +181,7 @@
 </div>
 
 <div id="toast" class="toast" hidden></div>
+<div id="dropOverlay" class="drop" hidden><div>여기에 놓으면 음성을 추출해요</div></div>
 
 <script src="app.js"></script>
 </body>

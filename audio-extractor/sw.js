@@ -1,4 +1,4 @@
-const VERSION = 'audio-extractor-v2';
+const VERSION = 'audio-extractor-v3';
 const ASSETS = [
   './', './index.html', './app.css', './app.js', './manifest.webmanifest', './encoder.js', './lame.min.js', './asr-worker.js',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'

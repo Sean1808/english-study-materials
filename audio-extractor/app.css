@@ -147,3 +147,36 @@ input[type=file] { display: none; }
 
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   background: #1d1f2c; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; z-index: 30; max-width: calc(100% - 32px); text-align: center; }
+
+/* ---------- PC ---------- */
+kbd { display: inline-block; font: 600 11.5px ui-monospace, Menlo, Consolas, monospace; padding: 1px 6px; border-radius: 5px;
+  border: 1px solid var(--line); border-bottom-width: 2px; background: var(--card); color: var(--text); }
+.keys { line-height: 2; margin: 0; }
+.kb-hint { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.only-pc { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .only-pc { display: inline; }
+  p.only-pc { display: block; }
+  .only-touch { display: none; }
+  .op:hover:not(:disabled), .exp:hover:not(:disabled), .chip:hover { border-color: var(--accent); }
+  .seg:hover { border-color: var(--line); }
+}
+.drop { position: fixed; inset: 0; z-index: 40; background: rgba(79, 70, 229, .14); display: flex; align-items: center; justify-content: center;
+  padding: 24px; pointer-events: none; }
+.drop div { border: 3px dashed var(--accent); background: var(--card); color: var(--accent); font-size: 20px; font-weight: 700;
+  border-radius: 24px; padding: 48px 40px; text-align: center; }
+
+/* 넓은 화면: 왼쪽 편집 패널 + 오른쪽 텍스트 */
+@media (min-width: 1000px) {
+  #home { max-width: 760px; }
+  #editor { max-width: 1400px; display: grid; grid-template-columns: minmax(460px, 1.15fr) 1fr; align-items: start; }
+  .ed-sticky { height: 100vh; overflow: auto; border-bottom: 0; border-right: 1px solid var(--line); box-shadow: none; padding: 12px 24px; }
+  #wave { height: 200px; }
+  .ops { grid-template-columns: repeat(2, 1fr); }
+  .op { padding: 12px 6px; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .op i { display: inline; font-size: 18px; }
+  .tx { padding: 20px 24px 60px; }
+  .seg { grid-template-columns: 64px 1fr; padding: 10px 14px; }
+  .sheet { align-items: center; }
+  .sheet-card { border-radius: 20px; }
+}

@@ -648,7 +648,7 @@ function highlightPlaying(force) {
   const li = $(`.seg[data-i="${i}"]`, segList); if (!li) return;
   li.classList.add('playing');
   if (src && document.activeElement?.classList?.contains('txt') !== true) {
-    const stickyH = $('.ed-sticky').offsetHeight, r = li.getBoundingClientRect();
+    const stickyH = matchMedia('(min-width: 1000px)').matches ? 0 : $('.ed-sticky').offsetHeight, r = li.getBoundingClientRect();
     if (r.top < stickyH + 8 || r.bottom > window.innerHeight - 20) window.scrollBy({ top: r.top - stickyH - 60, behavior: 'smooth' });
   }
 }
@@ -836,6 +836,79 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
   renderLibrary();
   loadShared().catch((e) => console.error(e));
 })();
+
+/* ============================== PC 편의 기능 ============================== */
+// 1) 파일 끌어다 놓기
+const dropZone = $('#dropOverlay');
+let dragDepth = 0;
+const isFileDrag = (e) => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+window.addEventListener('dragenter', (e) => { if (!isFileDrag(e)) return; e.preventDefault(); dragDepth++; dropZone.hidden = false; });
+window.addEventListener('dragover', (e) => { if (isFileDrag(e)) e.preventDefault(); });
+window.addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; dropZone.hidden = true; } });
+window.addEventListener('drop', (e) => {
+  if (!isFileDrag(e)) return;
+  e.preventDefault(); dragDepth = 0; dropZone.hidden = true;
+  const files = [...e.dataTransfer.files].filter((f) => /^(video|audio)\//.test(f.type) || /\.(mp4|mov|m4v|webm|mkv|avi|3gp|mp3|m4a|wav|aac|ogg|flac)$/i.test(f.name));
+  if (!files.length) { toast('동영상이나 음성 파일만 넣을 수 있어요'); return; }
+  if (!$('#editor').hidden) toast(`${files.length}개 파일을 목록에 추가하고 있어요`);
+  addFiles(files);
+});
+
+// 2) 설치한 PC 앱에서 '연결 프로그램 → 음성추출'로 연 파일 받기
+if ('launchQueue' in window) {
+  window.launchQueue.setConsumer(async (params) => {
+    if (!params.files || !params.files.length) return;
+    const files = await Promise.all(params.files.map((h) => h.getFile()));
+    addFiles(files);
+  });
+}
+
+// 3) 단축키
+document.addEventListener('keydown', (e) => {
+  const t = e.target;
+  const typing = t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+  const mod = e.ctrlKey || e.metaKey;
+  if (e.key === 'Escape') {
+    if (!$('#sheet').hidden) { history.back(); return; }
+    if (typing) { t.blur(); return; }
+    if (sel) { sel = null; updateSelUI(); draw(); }
+    return;
+  }
+  if ($('#editor').hidden || !$('#sheet').hidden) return;
+  if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); stop(); openSheet(); return; }
+  if (typing) return;
+  if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); $('#edUndo').click(); return; }
+  if (mod) return;
+  const op = (name) => { const b = $(`.op[data-op=${name}]`); if (!b.disabled) b.click(); };
+  switch (e.key) {
+    case ' ': e.preventDefault(); $('#edPlay').click(); break;
+    case 'Delete': case 'Backspace': e.preventDefault(); op('delete'); break;
+    case 'm': case 'M': op('mute'); break;
+    case 'k': case 'K': op('crop'); break;
+    case '+': case '=': setZoom(zoom * 2); break;
+    case '-': case '_': setZoom(zoom / 2); break;
+    case 'ArrowLeft': case 'ArrowRight': {
+      e.preventDefault();
+      const d = (e.shiftKey ? 5 : 1) * (e.key === 'ArrowLeft' ? -1 : 1);
+      seek(clamp(playhead + d, 0, duration(cur)));
+      break;
+    }
+    case 'ArrowUp': case 'ArrowDown': { // 이전/다음 문장 선택
+      if (!cur.segments || !cur.segments.length) return;
+      e.preventDefault();
+      const segs = cur.segments;
+      const dir = e.key === 'ArrowUp' ? -1 : 1;
+      let i = sel ? segs.findIndex((x) => Math.abs(x.start - sel.s) < 1e-3) : -1;
+      if (i >= 0) i = clamp(i + dir, 0, segs.length - 1);
+      else { i = segs.findIndex((x) => playhead < x.end); if (i < 0) i = segs.length - 1; }
+      const li = $(`.seg[data-i="${i}"] .t`, segList);
+      sel = { s: segs[i].start, e: segs[i].end }; playhead = segs[i].start;
+      updateSelUI(); revealSel(); highlightPlaying();
+      if (li) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      break;
+    }
+  }
+});
 
 // 테스트용 훅
 window.__ae = { get clips() { return clips; }, get cur() { return cur; }, renderTranscript, draw, openEditor };
