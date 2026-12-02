@@ -1,6 +1,6 @@
-const VERSION = 'audio-extractor-v3';
+const VERSION = 'audio-extractor-v4';
 const ASSETS = [
-  './', './index.html', './app.css', './app.js', './manifest.webmanifest', './encoder.js', './lame.min.js', './asr-worker.js',
+  './', './index.html', './app.css', './app.js', './manifest.webmanifest', './encoder.js', './lame.min.js', './asr-worker.js', './drive-uploader.gs',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'
 ];
 const SHARE_CACHE = 'shared-files';

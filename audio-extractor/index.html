@@ -44,6 +44,12 @@
     <div id="library"><p class="empty">동영상을 고르면 자동으로 음성을 뽑아 여기에 보관해요.</p></div>
   </section>
 
+  <button class="card drive-card" id="driveCard">
+    <span class="drive-ico" aria-hidden="true">☁</span>
+    <span><b>구글 드라이브 연결</b><small id="driveCardStatus">연결하면 저장 창에서 바로 드라이브에 올려요</small></span>
+    <span class="chev" aria-hidden="true">›</span>
+  </button>
+
   <button class="btn primary block" id="install" hidden>📲 휴대폰 홈 화면에 앱 설치</button>
 
   <details class="card help">
@@ -173,10 +179,46 @@
       <button class="exp" data-exp="srt"><b>SRT 자막</b><span>영상 편집 앱용</span></button>
       <button class="exp" data-exp="txt"><b>TXT 텍스트</b><span>문장만 · 줄바꿈</span></button>
       <button class="exp" data-exp="copy"><b>텍스트 복사</b><span>문서에 붙여넣기</span></button>
+      <button class="exp wide" data-exp="gdoc"><b>☁ 구글 문서로 저장</b><span>받아 적은 텍스트로 드라이브에 Google Docs 문서 만들기</span></button>
     </div>
     <p class="hint" id="textHint" hidden>자막을 저장하려면 먼저 “자막·텍스트 만들기”를 해 주세요.</p>
     <p class="hint">묵음 처리한 문장은 자막·텍스트에서 빠져요. 원본 영상에 자막을 붙이려면 음성을 자르기 전에 자막을 저장하세요.</p>
     <div id="sheetOut"></div>
+    <button class="linkish" id="sheetDrive">☁ 구글 드라이브 연결 설정</button>
+  </div>
+</div>
+
+<!-- ===================== 구글 드라이브 연결 ===================== -->
+<div id="driveSheet" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-labelledby="driveTitle">
+    <div class="row-between"><h2 id="driveTitle">☁ 구글 드라이브 연결</h2><button class="icon-btn" id="driveClose" aria-label="닫기">✕</button></div>
+    <p class="drive-lead">처음 한 번만 설정하면, 저장 창의 <b>☁ 드라이브</b> 버튼으로 음성·자막·텍스트 파일이 내 드라이브 폴더에 바로 올라가요.</p>
+    <label class="field">웹 앱 주소
+      <input id="driveUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+    </label>
+    <label class="field">저장할 폴더 <span>(선택 · 비우면 “음성 추출기” 폴더를 자동으로 만들어요)</span>
+      <input id="driveFolder" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="드라이브 폴더 링크를 붙여넣기">
+    </label>
+    <div class="acts2">
+      <button class="btn primary" id="driveSave">저장하고 연결 확인</button>
+      <button class="btn ghost" id="driveClear">연결 해제</button>
+    </div>
+    <div class="status" id="driveStatus"></div>
+
+    <details class="drive-guide" id="driveGuide">
+      <summary>처음 설정하는 방법 (3분)</summary>
+      <ol>
+        <li><button class="btn small ghost" id="driveCopyCode">📋 스크립트 코드 복사</button></li>
+        <li><a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com 새 프로젝트 열기 ↗</a> → 원래 있던 내용을 지우고 <b>붙여넣기</b> → 💾 저장</li>
+        <li>오른쪽 위 <b>배포 → 새 배포</b> → 유형 선택(⚙) → <b>웹 앱</b><br>· 실행 계정: <b>나</b><br>· 액세스 권한이 있는 사용자: <b>모든 사용자</b></li>
+        <li><b>배포</b> → <b>액세스 승인</b> → 내 계정 선택 → “확인되지 않은 앱” 화면이 나오면 <b>고급 → (프로젝트 이름)으로 이동 → 허용</b></li>
+        <li>나온 <b>웹 앱 URL</b>(…/exec로 끝남)을 복사해 위 칸에 붙여넣고 <b>저장하고 연결 확인</b></li>
+      </ol>
+      <p class="hint">PC에서 설정하는 게 편해요. 주소는 이 기기에만 저장되니, 휴대폰과 PC에 각각 한 번씩 붙여넣으세요(카톡 ‘나와의 채팅’으로 보내면 편해요).</p>
+      <p class="hint">회사(워크스페이스) 계정에서 “모든 사용자”를 고를 수 없으면 관리자 설정 때문이에요. 그때는 개인 Gmail 계정으로 만들면 돼요.</p>
+    </details>
+    <p class="hint">⚠ 웹 앱 주소를 아는 사람은 내 드라이브에 파일을 올릴 수 있어요. 다른 사람에게 공유하지 마세요.</p>
+    <textarea id="driveCodeBox" readonly hidden></textarea>
   </div>
 </div>
 

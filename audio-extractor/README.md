@@ -12,6 +12,7 @@
 - **공백 줄이기**: 문장 사이 1초 이상 공백을 0.3초로 한 번에
 - **합치기 / 새 파일로**: 여러 파일을 하나로, 선택 구간만 별도 파일로
 - **PC 편의**: 파일 끌어다 놓기, 넓은 화면 2단 배치, 단축키(Space 재생, ↑↓ 문장 이동, Delete 삭제, M 묵음, K 남기기, Ctrl+Z, Ctrl+S, ←→ 이동, +/− 확대)
+- **구글 드라이브**: 저장 창의 ☁ 드라이브 버튼으로 지정 폴더에 바로 업로드, 받아 적은 텍스트를 구글 문서로 생성 (Apps Script 웹 앱 `drive-uploader.gs`를 한 번 배포해 주소를 앱에 입력)
 - **저장**: MP3(64/128/192kbps), WAV, VTT, SRT, TXT, 텍스트 복사
 
 ## 설치
@@ -26,4 +27,5 @@
 | `asr-worker.js` | 음성 인식(Whisper, 단어 단위 시간 → 문장 묶기) |
 | `encoder.js`, `lame.min.js` | MP3 인코딩 (lamejs 1.2.1, LGPL — https://lame.sourceforge.io) |
 | `vendor/` | transformers.js 3.8.1 + ONNX Runtime Web (Apache-2.0) |
+| `drive-uploader.gs` | 구글 드라이브 업로드용 Apps Script (사용자 계정에 배포) |
 | `sw.js`, `manifest.webmanifest` | 오프라인 캐시, 갤러리 공유 받기, 앱 설치 정보 |
